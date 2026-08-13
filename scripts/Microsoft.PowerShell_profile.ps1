@@ -25,6 +25,28 @@ function o {
     explorer .
 }
 
+function run-sh {
+    param(
+        [Parameter(Mandatory, Position = 0)]
+        [string]$Script,
+
+        [Parameter(ValueFromRemainingArguments)]
+        [string[]]$Args
+    )
+
+    $windowsPath = (Resolve-Path -LiteralPath $Script).Path
+
+    $linuxScript = (
+        wsl.exe --exec wslpath -a $windowsPath
+    ).Trim()
+
+    if ($LASTEXITCODE -ne 0 -or -not $linuxScript) {
+        throw "Unable to resolve path: $windowsPath"
+    }
+
+    wsl.exe --exec bash $linuxScript @Args
+}
+
 function proxy-on {
     param([string]$Proxy = "http://127.0.0.1:7897")
     $env:HTTP_PROXY = $Proxy

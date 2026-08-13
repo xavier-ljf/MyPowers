@@ -15,6 +15,8 @@ npx skills add https://github.com/anthropics/skills -a universal -y --skill \
     xlsx \
     pdf
 
+npx skills add kepano/obsidian-skills -a universal -y
+
 npx skills add https://github.com/vercel-labs/agent-skills -a universal -y --skill \
     vercel-react-best-practices \
     vercel-composition-patterns \
